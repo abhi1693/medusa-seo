@@ -14,7 +14,6 @@ jobs:
   validate:
     uses: ./.github/workflows/ci.yml
   publish:
-    if: github.event_name != 'workflow_dispatch' || inputs.tag != 'v0.0.1'
     needs: validate
     uses: abhi1693/actions/.github/workflows/npm-publish.yml@v1
     permissions:
@@ -25,63 +24,3 @@ jobs:
       package-name: "@abhi1693/medusa-seo"
       tag: ${{ github.event.release.tag_name || inputs.tag }}
       environment: npm-publish
-  # npm's staging placeholder is a prerelease. The shared workflow only
-  # accepts a stable latest version, so restrict this to the signed first tag.
-  first-publication:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.tag == 'v0.0.1'
-    needs: validate
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    environment: npm-publish
-    permissions:
-      contents: read
-      attestations: read
-      id-token: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-      PACKAGE_NAME: "@abhi1693/medusa-seo"
-      RELEASE_TAG: v0.0.1
-      RELEASE_SOURCE_SHA: f1a0ec9a91abd4d2da571e60eff77ffb996ea8b1
-      DEFAULT_BRANCH: master
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: v0.0.1
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: "24"
-          package-manager-cache: false
-      - id: tools
-        uses: abhi1693/actions/.github/actions/npm-release@4f96f7f9f779f7d407e50c49e83bfd8a993487a5
-      - name: Verify tagged source, published release and assets
-        id: source
-        env:
-          TOOLS: ${{ steps.tools.outputs.path }}
-        run: node "$TOOLS/release.mjs" source
-      - name: Verify archive and publish only over npm's initial placeholder
-        env:
-          TOOLS: ${{ steps.tools.outputs.path }}
-          PREPARATION_REF: ${{ steps.source.outputs.preparation-ref }}
-          ARCHIVE: ${{ steps.source.outputs.archive }}
-        run: |
-          set -euo pipefail
-          gh release download "$RELEASE_TAG" --pattern "$ARCHIVE" --pattern SHA256SUMS --pattern provenance.json
-          node "$TOOLS/provenance.mjs" "$ARCHIVE" provenance.json
-          echo "d079c00dd8b7843f5aa25dec18e358608da8b4c74b2627b00a6c92d62c7e795a  $ARCHIVE" | sha256sum -c -
-          node "$TOOLS/publish.mjs" "$ARCHIVE" --dry-run
-          url='https://registry.npmjs.org/%40abhi1693%2Fmedusa-seo'
-          registry() { curl --fail --silent --show-error --max-time 15 -H 'cache-control: no-cache' "$url"; }
-          if registry | jq -e '.name == "@abhi1693/medusa-seo" and .["dist-tags"].latest == "0.0.0-stage" and (.versions | keys) == ["0.0.0-stage"]' >/dev/null; then
-            npm publish "$ARCHIVE" --registry=https://registry.npmjs.org/ --ignore-scripts --access=public --tag=latest --provenance
-          fi
-          for i in {1..60}; do
-            if registry | jq -e '.["dist-tags"].latest == "0.0.1" and .versions["0.0.1"]' >/dev/null; then
-              node "$TOOLS/publish.mjs" "$ARCHIVE"
-              exit 0
-            fi
-            sleep 30
-          done
-          exit 1
