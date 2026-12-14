@@ -1,0 +1,9 @@
+# Supply a testing image containing Chromium and the Playwright Node module.
+services:
+  native:
+    image: ${SEO_BROWSER_IMAGE:?Set SEO_BROWSER_IMAGE to your Playwright test image}
+    environment:
+      SEO_BROWSER: "true"
+      SEO_PLAYWRIGHT: ${SEO_PLAYWRIGHT:-playwright}
+    volumes:
+      - ./screenshots:/shots
