@@ -99,20 +99,18 @@ export default class SeoService extends MedusaService({ SeoRevision }) {
         is_active?: boolean
         is_internal?: boolean
       })[]
-    ).map(
-      (r): Target => ({
-        key: kind + ":" + r.id,
-        label: r[label],
-        summary: r.subtitle,
-        path:
-          path &&
-          r.handle &&
-          (kind !== "product" || r.status === "published") &&
-          (kind !== "product_category" || (r.is_active && !r.is_internal))
-            ? path + encodeURIComponent(r.handle)
-            : undefined,
-      })
-    )
+    ).map((r): Target => ({
+      key: kind + ":" + r.id,
+      label: r[label],
+      summary: r.subtitle,
+      path:
+        path &&
+        r.handle &&
+        (kind !== "product" || r.status === "published") &&
+        (kind !== "product_category" || (r.is_active && !r.is_internal))
+          ? path + encodeURIComponent(r.handle)
+          : undefined,
+    }))
   }
   async history(key: string): Promise<Revision[]> {
     return this.db.execute(

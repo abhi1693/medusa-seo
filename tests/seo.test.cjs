@@ -1,5 +1,7 @@
 const { test } = require("node:test")
 const assert = require("node:assert/strict")
+// TypeScript 7 has no compiler API for ts-node.
+process.env.TS_NODE_COMPILER ||= require.resolve("@typescript/typescript6")
 require("ts-node/register/transpile-only")
 const { validate } = require("../src/lib/fields")
 const { POST } = require("../src/api/store/seo/route")

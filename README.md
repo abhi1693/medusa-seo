@@ -1,10 +1,10 @@
 # Medusa SEO
 
-A Medusa 2.22.4 plugin for merchant-authored search and social metadata. The SEO route and five catalogue widgets edit the same records. No product descriptions, handles or tags are changed.
+A Medusa 2.25.4 plugin for merchant-authored search and social metadata. The SEO route and five catalogue widgets edit the same records. No product descriptions, handles or tags are changed.
 
 ## Integration
 
-Install the plugin in your Medusa 2.22.4 backend with Node.js 22.22 or later.
+Install the plugin in your Medusa 2.25.4 or newer 2.x backend with Node.js 22.22 or later.
 
 ```sh
 npm install @abhi1693/medusa-seo@0.0.1
