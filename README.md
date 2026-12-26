@@ -1,13 +1,13 @@
 # Medusa SEO
 
-A Medusa 2.25.4 plugin for merchant-authored search and social metadata. The SEO route and five catalogue widgets edit the same records. No product descriptions, handles or tags are changed.
+A Medusa 2.25.5 plugin for merchant-authored search and social metadata. The SEO route and five catalogue widgets edit the same records. No product descriptions, handles or tags are changed.
 
 ## Integration
 
-Install the plugin in your Medusa 2.25.4 or newer 2.x backend with Node.js 22.22 or later.
+Install the plugin in your Medusa 2.25.4 or newer 2.x backend with Medusa UI 4.3.11 or newer 4.x, React 19.3.1 or newer 19.x and Node.js 22.22 or later. For earlier Medusa versions, stay on SEO 0.0.1.
 
 ```sh
-npm install @abhi1693/medusa-seo@0.0.1
+npm install @abhi1693/medusa-seo@0.1.0
 ```
 
 Add this entry to the `plugins` array in `medusa-config.ts`. Provide an independent random `SEO_TOKEN` of at least 32 bytes to the backend and server renderer only.
@@ -94,6 +94,6 @@ docker compose -f compose.yaml -f compose.ci.yaml -f compose.browser.yaml --prof
 
 The [Medusa plugin publishing guide](https://docs.medusajs.com/learn/fundamentals/plugins/create#5-publish-plugin-to-npm) uses `medusa plugin:build`. In this package, `npm run build` compiles the backend and Admin extensions into `.medusa/server`. The package check loads the built archive in a separate consumer and verifies module discovery, both Admin entry points, the storefront helpers and HTTP routes.
 
-1. Update the version and lockfile, add release notes under `docs/releases`, and run **Prepare release** on `master` with the exact version, such as `0.0.1`.
+1. Update the version and lockfile, add release notes under `docs/releases`, and run **Prepare release** on `master` with the exact version, such as `0.1.0`.
 2. Review the draft release, tarball, checksum and provenance. Confirm that npm trusts the GitHub repository `abhi1693/medusa-seo`, caller workflow `publish.yml` and environment `npm-publish`.
 3. Publish the verified GitHub release. **Publish to npm** uses GitHub Actions OIDC to run `npm publish` on that exact archive with public access and the `latest` tag. It compares the registry bytes with the release asset. For recovery, run the same workflow from `master` using the published tag.
