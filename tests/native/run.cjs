@@ -55,7 +55,7 @@ async function run() {
       fs.copyFileSync(path.join(__dirname, file), path.join(root, file))
     fs.writeFileSync(
       path.join(root, "package.json"),
-      '{"name":"seo-ci","version":"1.0.0","dependencies":{"@medusajs/medusa":"2.25.4"}}'
+      '{"name":"seo-ci","version":"1.0.0","dependencies":{"@medusajs/medusa":"2.25.5"}}'
     )
     fs.copyFileSync(
       path.join(plugin, "tsconfig.json"),

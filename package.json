@@ -1,6 +1,6 @@
 {
   "name": "@abhi1693/medusa-seo",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Edit search results, social metadata and indexing rules in Medusa Admin. Generate sitemaps and robots.txt for your storefront.",
   "keywords": [
     "medusa-v2",
@@ -49,22 +49,22 @@
     "@medusajs/medusa": "^2.25.4"
   },
   "devDependencies": {
-    "@medusajs/cli": "2.25.4",
-    "@medusajs/framework": "2.25.4",
-    "@medusajs/medusa": "2.25.4",
+    "@medusajs/cli": "2.25.5",
+    "@medusajs/framework": "2.25.5",
+    "@medusajs/medusa": "2.25.5",
     "@swc/core": "1.16.32",
     "@types/node": "24.19.5",
     "prettier": "3.10.3",
     "ts-node": "10.9.2",
     "typescript": "7.1.2",
-    "@medusajs/admin-sdk": "2.25.4",
-    "@medusajs/js-sdk": "2.25.4",
-    "@medusajs/ui": "4.3.11",
+    "@medusajs/admin-sdk": "2.25.5",
+    "@medusajs/js-sdk": "2.25.5",
+    "@medusajs/ui": "4.3.12",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@medusajs/icons": "2.25.4",
+    "@medusajs/icons": "2.25.5",
     "@tanstack/react-query": "5.107.1",
     "react-router-dom": "7.18.5",
     "@typescript/typescript6": "6.0.2"
@@ -133,7 +133,7 @@
   "config": {
     "release": {
       "requiredFiles": [
-        "docs/releases/0.0.1.md",
+        "docs/releases/0.1.0.md",
         ".medusa/server/src/index.js",
         ".medusa/server/src/index.d.ts",
         ".medusa/server/src/admin/index.js",
@@ -145,6 +145,15 @@
         ".medusa/server/src/modules/seo/index.js",
         ".medusa/server/src/modules/seo/migrations/Migration20261214000000.js"
       ]
+    }
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.2.1"
+    },
+    "@rushstack/node-core-library": {
+      "ajv": "8.20.0",
+      "semver": "7.8.6"
     }
   }
 }
