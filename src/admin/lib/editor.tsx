@@ -133,7 +133,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     <section className="border-t pt-3">
       <button
         type="button"
-        className="flex w-full items-center justify-between rounded-sm txt-small-plus focus-visible:shadow-borders-focus outline-none"
+        className="flex w-full items-center justify-between rounded-sm txt-small-plus focus-visible:shadow-borders-focus outline-hidden"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}

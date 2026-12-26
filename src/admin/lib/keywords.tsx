@@ -58,7 +58,7 @@ export function Keywords({
               <button
                 type="button"
                 aria-label={"Remove " + word}
-                className="text-ui-fg-subtle hover:text-ui-fg-base focus-visible:shadow-borders-focus shrink-0 rounded-sm outline-none"
+                className="text-ui-fg-subtle hover:text-ui-fg-base focus-visible:shadow-borders-focus shrink-0 rounded-sm outline-hidden"
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => remove(word)}
               >
@@ -72,7 +72,7 @@ export function Keywords({
           id={id}
           type="text"
           autoComplete="off"
-          className="text-ui-fg-base placeholder:text-ui-fg-muted txt-compact-small min-w-0 flex-1 bg-transparent outline-none"
+          className="text-ui-fg-base placeholder:text-ui-fg-muted txt-compact-small min-w-0 flex-1 bg-transparent outline-hidden"
           style={{ flexBasis: keywords.length ? "4rem" : "8rem" }}
           placeholder={keywords.length ? undefined : "Add a keyword"}
           aria-describedby={id + "-help"}
